@@ -1,0 +1,14 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    # Secrets (DOMAIN, ADMIN_TOKEN) are loaded from .env — see .env.example.
+    # env_file passes values to the container verbatim, so the Argon2 token's
+    # "$" characters need no escaping.
+    env_file:
+      - .env
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - 127.0.0.1:8000:80

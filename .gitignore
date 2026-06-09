@@ -1,0 +1,23 @@
+# ── Secrets / environment ─────────────────────────────────────
+.env
+*.env
+!.env.example
+
+# ── VaultWarden runtime data (DB, keys, attachments, config) ──
+# Contains db.sqlite3, rsa_key.pem (token-signing private key),
+# config.json (SMTP password, admin token), user attachments, sends.
+# NEVER commit any of this.
+vw-data/
+vw_data/
+data/
+
+# ── Backups ───────────────────────────────────────────────────
+backups/
+*.tar.gz
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# ── Misc ──────────────────────────────────────────────────────
+*.log
+.DS_Store
